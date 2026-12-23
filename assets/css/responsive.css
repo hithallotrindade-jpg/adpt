@@ -37,3 +37,81 @@ main [id]{scroll-margin-top:82px}
   .detail-main-image{height:42svh;min-height:210px}
   .checkout-dialog{max-height:100svh}
 }
+
+
+/* Etapa 5: foco visível e controles confortáveis em telas pequenas. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #4d8c0b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .menu-toggle { width: 44px; height: 44px; }
+  .primary-nav a { min-height: 44px; display: flex; align-items: center; }
+  .category-chip, .clear-filters, .filter-label select { min-height: 44px; }
+  .product-name-button { min-height: 44px; }
+  .variant-option { min-height: 48px; }
+  .gallery-nav, .dialog-close, .cart-close, .checkout-close { min-width: 44px; min-height: 44px; }
+  .related-products button, .cart-remove { min-height: 44px; }
+  .cart-line-actions .quantity-control { min-height: 44px; }
+  .footer-links a { min-height: 44px; display: flex; align-items: center; }
+  .checkout-submit, .checkout-clear-cart { min-height: 48px; }
+}
+
+@media (max-width: 650px) {
+  .catalog-search input { font-size: 16px; }
+  .catalog-search { min-height: 44px; }
+  .filter-label select { font-size: 14px; }
+}
+
+@media (max-height: 500px) and (max-width: 850px) {
+  .hero { height: calc(100svh - 95px); min-height: 360px; max-height: none; }
+  .hero-copy { top: 51%; }
+  .hero h1 { font-size: clamp(42px, 8vw, 60px); }
+  .hero .eyebrow { margin-bottom: 10px; }
+  .hero-description { margin: 12px 0; }
+  .hero-topline { top: 12px; }
+  .hero-bottom { bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* Texto secundário mantém contraste legível sobre os fundos da marca. */
+.announcement-right { color: #d1d3d5; }
+.site-footer > p, .footer-links, .footer-bottom { color: #d1d3d5; }
+.primary-nav a { color: #565a5e; }
+@media (min-width: 651px) {
+  .announcement, .hero-topline, .hero-bottom, .eyebrow, .intro-label { font-size: 10px; }
+  .primary-nav a, .header-actions, .text-link, .footer-links { font-size: 12px; }
+  .button { font-size: 11px; }
+  .footer-bottom { font-size: 9px; }
+}
+@media (max-width: 650px) {
+  .announcement p { font-size: 9px; }
+  .hero-topline, .hero-bottom, .eyebrow { font-size: 9px; }
+  .text-link, .footer-links { font-size: 11px; }
+  .footer-bottom { font-size: 8px; }
+}
+
+/* Corrige alvos e contraste apontados pelo Lighthouse sem mudar a paleta. */
+.header-actions a, .header-actions button {
+  min-height: 44px;
+}
+.search-button {
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-label, .catalog-kicker, .catalog-heading h2 span, .catalog-search > span:first-child,
+.filter-label, .results-line > span, .product-category {
+  color: #565a54;
+}

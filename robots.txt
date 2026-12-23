@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hithallotrindade-jpg.github.io/adpt/sitemap.xml
