@@ -1,0 +1,39 @@
+/* Ajustes de reflow para celulares compactos e diálogos em viewport baixa. */
+img{max-width:100%}
+.site-header{position:sticky;top:0;z-index:30;box-shadow:0 1px 0 #17191c0d}
+main [id]{scroll-margin-top:82px}
+.category-strip{overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+.category-chip{scroll-snap-align:start}
+.product-grid,.detail-layout,.checkout-layout{min-width:0}
+.checkout-dialog,.product-dialog,.cart-dialog{overscroll-behavior:contain}
+@media(max-width:380px){
+  .announcement{letter-spacing:.08em}
+  .site-header{padding-right:4%;padding-left:4%}
+  .wordmark{font-size:25px}
+  .hero{min-height:490px}
+  .hero-copy{left:5%;right:5%}
+  .hero h1{font-size:clamp(44px,13.5vw,55px)}
+  .hero-description{max-width:245px}
+  .catalog-heading h2{font-size:clamp(43px,12.5vw,52px)}
+  .catalog-tools{column-gap:9px}
+  .filter-label{min-width:78px}
+  .results-line span{max-width:110px;text-align:right;line-height:1.4}
+  .product-grid{gap:23px 8px}
+  .product-info h3{font-size:11px}
+  .product-variants{line-height:1.5}
+  .detail-copy{padding-right:18px;padding-left:18px}
+  .checkout-shell{padding-right:16px;padding-left:16px}
+  .checkout-summary{padding:14px}
+  .checkout-lines article{grid-template-columns:45px minmax(0,1fr) auto;gap:7px}
+  .checkout-lines img{width:45px;height:55px}
+  .checkout-lines article strong{font-size:9px}
+  .checkout-lines article b{font-size:8px}
+  .cart-header,.cart-items{padding-right:15px;padding-left:15px}
+  .cart-footer{padding-right:15px;padding-left:15px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-height:650px) and (max-width:760px){
+  .product-dialog{max-height:100svh}
+  .detail-main-image{height:42svh;min-height:210px}
+  .checkout-dialog{max-height:100svh}
+}
